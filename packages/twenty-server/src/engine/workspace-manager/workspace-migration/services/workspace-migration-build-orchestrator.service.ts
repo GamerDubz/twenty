@@ -429,10 +429,6 @@ export class WorkspaceMigrationBuildOrchestratorService {
       dependencyAllFlatEntityMaps,
     });
 
-    const preDeletionFlatViewFieldMaps = structuredClone(
-      optimisticAllFlatEntityMaps.flatViewFieldMaps,
-    );
-
     const runContext: EntityActionsBuilderRunContext = {
       additionalCacheDataMaps,
       buildOptions,
@@ -450,7 +446,6 @@ export class WorkspaceMigrationBuildOrchestratorService {
     const crossEntityFailureReport = crossEntityTransversalValidation({
       optimisticUniversalFlatMaps: optimisticAllFlatEntityMaps,
       orchestratorActionsReport,
-      preDeletionFlatViewFieldMaps,
       fromFlatFieldMetadataMaps:
         fromToAllFlatEntityMaps.flatFieldMetadataMaps?.from,
       fromFlatFieldMetadataOptionMaps:
