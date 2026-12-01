@@ -76,8 +76,10 @@ const buildPageLayoutFilterMaps = (
 };
 
 const buildActionsReport = ({
+  pageLayoutType,
   isPageLayoutUpdated,
 }: {
+  pageLayoutType: PageLayoutType;
   isPageLayoutUpdated: boolean;
 }): Pick<OrchestratorActionsReport, 'pageLayout'> => ({
   pageLayout: {
@@ -88,7 +90,7 @@ const buildActionsReport = ({
             type: 'update',
             metadataName: 'pageLayout',
             universalIdentifier: PAGE_LAYOUT_UNIVERSAL_IDENTIFIER,
-            update: { type: PageLayoutType.RECORD_PAGE },
+            update: { type: pageLayoutType },
           },
         ]
       : [],
@@ -110,7 +112,10 @@ const validate = ({
       flatPageLayoutMaps: buildPageLayoutMaps(pageLayoutType),
       flatPageLayoutFilterMaps: buildPageLayoutFilterMaps(pageLayoutFilters),
     },
-    orchestratorActionsReport: buildActionsReport({ isPageLayoutUpdated }),
+    orchestratorActionsReport: buildActionsReport({
+      pageLayoutType,
+      isPageLayoutUpdated,
+    }),
   });
 
 describe('validatePageLayoutFilterPageLayoutTypeCrossEntity', () => {
