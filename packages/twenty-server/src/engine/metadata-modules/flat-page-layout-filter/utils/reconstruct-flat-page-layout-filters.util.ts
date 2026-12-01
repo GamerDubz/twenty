@@ -16,7 +16,10 @@ export const reconstructFlatPageLayoutFilters = ({
   flatPageLayoutFilterMaps,
 }: {
   pageLayoutId: string;
-  flatPageLayoutFilterMaps: FlatPageLayoutFilterMaps;
+  flatPageLayoutFilterMaps: Pick<
+    FlatPageLayoutFilterMaps,
+    'byUniversalIdentifier'
+  >;
 }): FlatPageLayoutFilter[] =>
   Object.values(flatPageLayoutFilterMaps.byUniversalIdentifier)
     .filter(isDefined)
