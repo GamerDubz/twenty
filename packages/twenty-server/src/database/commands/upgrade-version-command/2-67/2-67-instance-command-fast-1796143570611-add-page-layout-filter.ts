@@ -3,7 +3,7 @@ import { QueryRunner } from 'typeorm';
 import { RegisteredInstanceCommand } from 'src/engine/core-modules/upgrade/decorators/registered-instance-command.decorator';
 import { FastInstanceCommand } from 'src/engine/core-modules/upgrade/interfaces/fast-instance-command.interface';
 
-@RegisteredInstanceCommand('2.66.0', 1796139695330)
+@RegisteredInstanceCommand('2.67.0', 1796143570611)
 export class AddPageLayoutFilterFastInstanceCommand implements FastInstanceCommand {
   public async up(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.query('CREATE TABLE "core"."pageLayoutFilter" ("workspaceId" uuid NOT NULL, "universalIdentifier" uuid NOT NULL, "applicationId" uuid NOT NULL, "overrides" jsonb, "isActive" boolean NOT NULL DEFAULT true, "id" uuid NOT NULL DEFAULT uuid_generate_v4(), "pageLayoutId" uuid NOT NULL, "label" text NOT NULL, "icon" character varying, "position" double precision NOT NULL DEFAULT \'0\', "fieldMetadataId" uuid NOT NULL, "defaultValue" jsonb, "createdAt" TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now(), "updatedAt" TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now(), "deletedAt" TIMESTAMP WITH TIME ZONE, CONSTRAINT "PK_5d38be6b5cc94a51263cd04712f" PRIMARY KEY ("id"))');
