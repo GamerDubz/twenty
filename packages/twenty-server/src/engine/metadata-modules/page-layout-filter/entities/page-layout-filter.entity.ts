@@ -11,7 +11,7 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 
-import { ADD_PAGE_LAYOUT_FILTER_UPGRADE_COMMAND_NAME } from 'src/database/commands/upgrade-version-command/2-66/add-page-layout-filter-upgrade-command-name.constant';
+import { ADD_PAGE_LAYOUT_FILTER_UPGRADE_COMMAND_NAME } from 'src/database/commands/upgrade-version-command/2-67/add-page-layout-filter-upgrade-command-name.constant';
 import { WasIntroducedInUpgrade } from 'src/engine/core-modules/upgrade/decorators/was-introduced-in-upgrade.decorator';
 import { FieldMetadataEntity } from 'src/engine/metadata-modules/field-metadata/field-metadata.entity';
 import { type PageLayoutFilterDefaultValue } from 'src/engine/metadata-modules/page-layout-filter/types/page-layout-filter-default-value.type';
