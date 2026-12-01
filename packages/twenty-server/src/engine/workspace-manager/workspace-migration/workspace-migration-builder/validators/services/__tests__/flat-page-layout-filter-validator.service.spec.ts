@@ -304,6 +304,30 @@ describe('FlatPageLayoutFilterValidatorService creation validation', () => {
   });
 });
 
+describe('FlatPageLayoutFilterValidatorService deletion validation', () => {
+  const validator = new FlatPageLayoutFilterValidatorService();
+
+  it('accepts the deletion of an existing filter', () => {
+    const { errors } = validator.validateFlatPageLayoutFilterDeletion({
+      ...buildCreationValidationArgs({}),
+      flatEntityToValidate: EXISTING_PAGE_LAYOUT_FILTER,
+    });
+
+    expect(errors).toEqual([]);
+  });
+
+  it('rejects the deletion of a filter that does not exist', () => {
+    const { errors } = validator.validateFlatPageLayoutFilterDeletion(
+      buildCreationValidationArgs({}),
+    );
+
+    expect(errors).toHaveLength(1);
+    expect(errors[0].code).toBe(
+      PageLayoutFilterExceptionCode.PAGE_LAYOUT_FILTER_NOT_FOUND,
+    );
+  });
+});
+
 describe('FlatPageLayoutFilterValidatorService update validation', () => {
   const validator = new FlatPageLayoutFilterValidatorService();
 
