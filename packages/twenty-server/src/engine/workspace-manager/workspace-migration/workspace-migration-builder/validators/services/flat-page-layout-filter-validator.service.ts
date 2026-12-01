@@ -213,7 +213,7 @@ export class FlatPageLayoutFilterValidatorService {
       });
     }
 
-    if (flatEntityUpdate.defaultValue === undefined) {
+    if (!isDefined(flatEntityUpdate.defaultValue)) {
       return validationResult;
     }
 
