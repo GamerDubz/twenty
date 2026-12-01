@@ -4,6 +4,7 @@ import { createOnePageLayoutFilter } from 'test/integration/metadata/suites/page
 import { updateOnePageLayoutFilter } from 'test/integration/metadata/suites/page-layout-filter/utils/update-one-page-layout-filter.util';
 import { createOnePageLayout } from 'test/integration/metadata/suites/page-layout/utils/create-one-page-layout.util';
 import { destroyOnePageLayout } from 'test/integration/metadata/suites/page-layout/utils/destroy-one-page-layout.util';
+import { updateOnePageLayout } from 'test/integration/metadata/suites/page-layout/utils/update-one-page-layout.util';
 import { findFieldMetadataIdByName } from 'test/integration/utils/find-field-metadata-id-by-name.util';
 import { findObjectMetadataIdByName } from 'test/integration/utils/find-object-metadata-id-by-name.util';
 import { PageLayoutType, ViewFilterOperand } from 'twenty-shared/types';
@@ -142,6 +143,18 @@ describe('Page layout filter update should fail', () => {
           operand: ViewFilterOperand.GREATER_THAN_OR_EQUAL,
           value: '10',
         },
+      },
+    });
+
+    expectOneNotInternalServerErrorSnapshot({ errors });
+  });
+
+  it('when its page layout changes to a type that does not support filters', async () => {
+    const { errors } = await updateOnePageLayout({
+      expectToFail: true,
+      input: {
+        id: testEntityIds.pageLayoutId,
+        type: PageLayoutType.RECORD_PAGE,
       },
     });
 
