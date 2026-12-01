@@ -81,4 +81,24 @@ describe('reconstructFlatPageLayoutFilters', () => {
       }).map((flatPageLayoutFilter) => flatPageLayoutFilter.id),
     ).toEqual(['kept']);
   });
+
+  it('should order filters by their overridden position', () => {
+    const flatPageLayoutFilterMaps = buildFlatPageLayoutFilterMaps([
+      buildFlatPageLayoutFilter({
+        id: 'moved',
+        position: 0,
+        overrides: {
+          'application-universal-identifier': { position: 2 },
+        },
+      }),
+      buildFlatPageLayoutFilter({ id: 'kept', position: 1 }),
+    ]);
+
+    expect(
+      reconstructFlatPageLayoutFilters({
+        pageLayoutId: PAGE_LAYOUT_ID,
+        flatPageLayoutFilterMaps,
+      }).map((flatPageLayoutFilter) => flatPageLayoutFilter.id),
+    ).toEqual(['kept', 'moved']);
+  });
 });
