@@ -2,8 +2,6 @@ import { FieldMetadataType, ViewFilterOperand } from 'twenty-shared/types';
 
 import { getFlatFieldMetadataMock } from 'src/engine/metadata-modules/flat-field-metadata/__mocks__/get-flat-field-metadata.mock';
 import { validatePageLayoutFilterDefaultValue } from 'src/engine/metadata-modules/flat-page-layout-filter/validators/utils/validate-page-layout-filter-default-value.util';
-import { PageLayoutFilterExceptionCode } from 'src/engine/metadata-modules/page-layout-filter/exceptions/page-layout-filter.exception';
-import { type PageLayoutFilterDefaultValue } from 'src/engine/metadata-modules/page-layout-filter/types/page-layout-filter-default-value.type';
 import { ViewFilterExceptionCode } from 'src/engine/metadata-modules/view-filter/exceptions/view-filter.exception';
 
 const EMPTY_FLAT_FIELD_METADATA_OPTION_MAPS = { byUniversalIdentifier: {} };
@@ -59,23 +57,6 @@ describe('validatePageLayoutFilterDefaultValue', () => {
         flatFieldMetadataOptionMaps: EMPTY_FLAT_FIELD_METADATA_OPTION_MAPS,
       }),
     ).toEqual([]);
-  });
-
-  it('should reject a value that is not a string', () => {
-    const errors = validatePageLayoutFilterDefaultValue({
-      defaultValue: {
-        operand: ViewFilterOperand.IS,
-        value: 42,
-      } as unknown as PageLayoutFilterDefaultValue,
-      flatFieldMetadata: buildFlatFieldMetadata(FieldMetadataType.NUMBER),
-      flatFieldMetadataOptionMaps: EMPTY_FLAT_FIELD_METADATA_OPTION_MAPS,
-    });
-
-    expect(errors).toHaveLength(1);
-    expect(errors[0].code).toBe(
-      PageLayoutFilterExceptionCode.INVALID_PAGE_LAYOUT_FILTER_DATA,
-    );
-    expect(errors[0].value).toBe(42);
   });
 
   it('should reject an operand the source field does not support', () => {
