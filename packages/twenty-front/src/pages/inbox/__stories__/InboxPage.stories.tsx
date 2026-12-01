@@ -58,7 +58,8 @@ import { type AiChatThreadRecord } from '@/ai-chat/threads/types/AiChatThreadRec
 import { MAIN_CONTEXT_STORE_INSTANCE_ID } from '@/context-store/constants/MainContextStoreInstanceId';
 import { ContextStoreComponentInstanceContext } from '@/context-store/states/contexts/ContextStoreComponentInstanceContext';
 import { objectMetadataItemsSelector } from '@/object-metadata/states/objectMetadataItemsSelector';
-import { isRecordSplitViewListShownFamilyState } from '@/object-record/record-split-view/states/isRecordSplitViewListShownFamilyState';
+import { SplitView } from '@/object-record/record-split-view/components/SplitView';
+import { splitViewHiddenPaneFamilyState } from '@/object-record/record-split-view/states/splitViewHiddenPaneFamilyState';
 import { getRecordConnectionFromRecords } from '@/object-record/cache/utils/getRecordConnectionFromRecords';
 import { type RecordGqlConnection } from '@/object-record/graphql/types/RecordGqlConnection';
 import { recordStoreFamilyState } from '@/object-record/record-store/states/recordStoreFamilyState';
@@ -120,6 +121,13 @@ const StyledInboxStory = styled.div`
   min-width: 0;
 `;
 
+const StyledInboxStoryPanes = styled.div`
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+`;
+
 const StyledNavigationControls = styled.div`
   display: flex;
   flex-wrap: wrap;
@@ -128,10 +136,19 @@ const StyledNavigationControls = styled.div`
 
 const INBOX_STORY_LOCATION_TEST_ID = 'inbox-story-location';
 const INBOX_STORY_ROUTE_CHANGE_TIMEOUT = 5000;
+const INBOX_STORY_RECORD_SHOW_PAGE = (
+  <Suspense fallback={null}>
+    <RecordShowPage />
+  </Suspense>
+);
 const INBOX_STORY_RECORD_ROUTE_OBJECTS: WorkspaceRouteObject[] = [
-  { path: AppPath.RecordIndexPage },
-  { path: AppPath.RecordSplitViewPage },
-  { path: AppPath.RecordShowPage },
+  { path: AppPath.RecordIndexPage, element: <RecordIndexPage /> },
+  { path: AppPath.RecordIndexSplitViewPage, element: <RecordIndexPage /> },
+  { path: AppPath.RecordShowPage, element: INBOX_STORY_RECORD_SHOW_PAGE },
+  {
+    path: AppPath.RecordShowSplitViewPage,
+    element: INBOX_STORY_RECORD_SHOW_PAGE,
+  },
 ];
 const INBOX_STORY_VIEW: ViewWithRelations = {
   id: '20202020-0000-4000-8000-0000000000e1',
@@ -204,50 +221,47 @@ const InboxRouteNavigation = () => {
   );
 };
 
-const InboxRouteDecorator: Decorator = (Story, { parameters }) => (
-  <HelmetProvider>
-    <MemoryRouter
-      initialEntries={[getAppPath(AppPath.AiChatInbox, { threadId: null })]}
-    >
-      <ContextStoreComponentInstanceContext.Provider
-        value={{ instanceId: MAIN_CONTEXT_STORE_INSTANCE_ID }}
+const InboxRouteDecorator: Decorator = (Story, { parameters }) => {
+  const routes = (
+    <Routes>
+      <Route path={AppPath.AiChatInbox} element={<Story />} />
+      {INBOX_STORY_RECORD_ROUTE_OBJECTS.map(({ path, element }) => (
+        <Route key={path} path={path} element={element} />
+      ))}
+    </Routes>
+  );
+
+  return (
+    <HelmetProvider>
+      <MemoryRouter
+        initialEntries={[getAppPath(AppPath.AiChatInbox, { threadId: null })]}
       >
-        <MemoryRouterAppNavigatorProvider>
-          <StyledInboxStory>
-            <InboxRouteNavigation />
-            {parameters.hasInboxRecordRoutes && (
-              <WorkspaceRouteObjectsContext.Provider
-                value={INBOX_STORY_RECORD_ROUTE_OBJECTS}
-              >
-                <RouteContextStoreProvider />
-                <InboxStoryViewFallbackOrderEffect />
-              </WorkspaceRouteObjectsContext.Provider>
-            )}
-            <Routes>
-              <Route path={AppPath.AiChatInbox} element={<Story />} />
-              <Route
-                path={AppPath.RecordIndexPage}
-                element={<RecordIndexPage />}
-              />
-              <Route
-                path={AppPath.RecordSplitViewPage}
-                element={<RecordIndexPage />}
-              />
-              <Route
-                path={AppPath.RecordShowPage}
-                element={
-                  <Suspense fallback={null}>
-                    <RecordShowPage />
-                  </Suspense>
-                }
-              />
-            </Routes>
-          </StyledInboxStory>
-        </MemoryRouterAppNavigatorProvider>
-      </ContextStoreComponentInstanceContext.Provider>
-    </MemoryRouter>
-  </HelmetProvider>
-);
+        <ContextStoreComponentInstanceContext.Provider
+          value={{ instanceId: MAIN_CONTEXT_STORE_INSTANCE_ID }}
+        >
+          <MemoryRouterAppNavigatorProvider>
+            <StyledInboxStory>
+              <InboxRouteNavigation />
+              {parameters.hasInboxRecordRoutes ? (
+                <WorkspaceRouteObjectsContext.Provider
+                  value={INBOX_STORY_RECORD_ROUTE_OBJECTS}
+                >
+                  <RouteContextStoreProvider />
+                  <InboxStoryViewFallbackOrderEffect />
+                  <StyledInboxStoryPanes>
+                    <SplitView>{routes}</SplitView>
+                  </StyledInboxStoryPanes>
+                </WorkspaceRouteObjectsContext.Provider>
+              ) : (
+                routes
+              )}
+            </StyledInboxStory>
+          </MemoryRouterAppNavigatorProvider>
+        </ContextStoreComponentInstanceContext.Provider>
+      </MemoryRouter>
+    </HelmetProvider>
+  );
+};
 
 const getThreadRow = ({
   canvasElement,
@@ -750,10 +764,8 @@ export const ThreadRecordRouteWithInboxViews: Story = {
   beforeEach: () => {
     jotaiStore.set(lastVisitedViewPerObjectMetadataItemState.atom, null);
     jotaiStore.set(
-      isRecordSplitViewListShownFamilyState.atomFamily(
-        TEST_CHAT_OBJECT_METADATA_ID,
-      ),
-      true,
+      splitViewHiddenPaneFamilyState.atomFamily(TEST_CHAT_OBJECT_METADATA_ID),
+      null,
     );
     jotaiStore.set(currentWorkspaceState.atom, {
       ...mockCurrentWorkspace,
@@ -773,7 +785,8 @@ export const ThreadRecordRouteWithInboxViews: Story = {
       {},
       routeChangeOptions,
     );
-    const firstThreadPath = `/objects/inboxThreads/${FIRST_THREAD_ID}?viewId=${INBOX_STORY_VIEW.id}`;
+    const firstThreadPath = `/objects/inboxThreads/split/object/inboxThread/${FIRST_THREAD_ID}`;
+    const secondThreadPath = `/objects/inboxThreads/split/object/inboxThread/${SECOND_THREAD_ID}`;
 
     setTestViewsInMetadataStore(jotaiStore, [INBOX_STORY_VIEW]);
     threadLastActivityAtById.set(SECOND_THREAD_ID, THREAD_NEW_ACTIVITY_AT);
@@ -800,33 +813,31 @@ export const ThreadRecordRouteWithInboxViews: Story = {
       canvas.getByRole('button', { name: 'Open saved chat route' }),
     );
     await waitFor(
-      () =>
-        expect(location).toHaveTextContent(
-          `/objects/inboxThreads/${SECOND_THREAD_ID}`,
-        ),
+      () => expect(location).toHaveTextContent(secondThreadPath),
       routeChangeOptions,
     );
 
-    const listPane = within(
-      await canvas.findByRole('region', { name: 'Chats' }, routeChangeOptions),
+    const firstThreadListItem = await canvas.findByText(
+      FIRST_THREAD_TITLE,
+      {},
+      routeChangeOptions,
     );
 
+    await expect(firstThreadListItem).toBeVisible();
+    await expect(canvas.getByText(': Open')).toBeVisible();
     await expect(
-      await listPane.findByText(SECOND_THREAD_TITLE, {}, routeChangeOptions),
-    ).toBeVisible();
-    await expect(listPane.getByText(': Open')).toBeVisible();
-    await expect(
-      listPane.queryByTestId('remove-icon-view-preset-filter-INBOX_OPEN'),
+      canvas.queryByTestId('remove-icon-view-preset-filter-INBOX_OPEN'),
     ).not.toBeInTheDocument();
     await expect(
-      listPane
-        .getAllByText((content) =>
-          [FIRST_THREAD_TITLE, SECOND_THREAD_TITLE].includes(content),
-        )
+      canvas
+        .getAllByRole('button', { name: 'Open record' })
         .map(({ textContent }) => textContent),
-    ).toEqual([SECOND_THREAD_TITLE, FIRST_THREAD_TITLE]);
+    ).toEqual([
+      expect.stringContaining(SECOND_THREAD_TITLE),
+      expect.stringContaining(FIRST_THREAD_TITLE),
+    ]);
 
-    await user.click(await listPane.findByText(FIRST_THREAD_TITLE));
+    await user.click(firstThreadListItem);
     await waitFor(
       () => expect(location).toHaveTextContent(firstThreadPath),
       routeChangeOptions,
@@ -840,22 +851,19 @@ export const ThreadRecordRouteWithInboxViews: Story = {
       ),
     );
     await waitFor(() =>
-      expect(
-        canvas.queryByRole('region', { name: 'Chats' }),
-      ).not.toBeInTheDocument(),
+      expect(canvas.getByText(SECOND_THREAD_TITLE)).not.toBeVisible(),
     );
 
     await user.click(canvas.getByRole('button', { name: 'Show list' }));
-    await canvas.findByRole('region', { name: 'Chats' });
+    await waitFor(() =>
+      expect(canvas.getByText(SECOND_THREAD_TITLE)).toBeVisible(),
+    );
 
     await user.click(
       canvas.getByRole('button', { name: 'Back through history' }),
     );
     await waitFor(
-      () =>
-        expect(location).toHaveTextContent(
-          `/objects/inboxThreads/${SECOND_THREAD_ID}`,
-        ),
+      () => expect(location).toHaveTextContent(secondThreadPath),
       routeChangeOptions,
     );
 
@@ -867,14 +875,20 @@ export const ThreadRecordRouteWithInboxViews: Story = {
       routeChangeOptions,
     );
 
-    await user.click(
-      await canvas.findByRole('button', { name: 'Close' }, routeChangeOptions),
-    );
+    const threadPaneCloseButton = (
+      await canvas.findAllByRole(
+        'button',
+        { name: 'Close' },
+        routeChangeOptions,
+      )
+    ).at(-1);
+
+    assertIsDefinedOrThrow(threadPaneCloseButton);
+
+    await user.click(threadPaneCloseButton);
     await waitFor(
       () =>
-        expect(location).toHaveTextContent(
-          `/objects/inboxThreads?viewId=${INBOX_STORY_VIEW.id}`,
-        ),
+        expect(location).toHaveTextContent(/^\/objects\/inboxThreads(\?|$)/),
       routeChangeOptions,
     );
   },
