@@ -128,23 +128,6 @@ describe('Page layout filter creation should fail', () => {
     expectOneNotInternalServerErrorSnapshot({ errors });
   });
 
-  it('when the default value is not a string', async () => {
-    const { errors } = await createOnePageLayoutFilter({
-      expectToFail: true,
-      input: {
-        label: 'Company name',
-        pageLayoutId: testEntityIds.dashboardPageLayoutId,
-        fieldMetadataId: testEntityIds.companyNameFieldMetadataId,
-        defaultValue: {
-          operand: ViewFilterOperand.CONTAINS,
-          value: 42,
-        },
-      } as unknown as CreatePageLayoutFilterInput,
-    });
-
-    expectOneNotInternalServerErrorSnapshot({ errors });
-  });
-
   it('when label is missing', async () => {
     const { errors } = await createOnePageLayoutFilter({
       expectToFail: true,

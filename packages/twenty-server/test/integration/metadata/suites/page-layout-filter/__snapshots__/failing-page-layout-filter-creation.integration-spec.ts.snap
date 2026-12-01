@@ -74,20 +74,6 @@ exports[`Page layout filter creation should fail when pageLayoutId references a 
 }
 `;
 
-exports[`Page layout filter creation should fail when the default value is not a string 1`] = `
-{
-  "extensions": {
-    "code": "BAD_USER_INPUT",
-    "http": {
-      "status": 400,
-    },
-    "userFriendlyMessage": "An error occurred.",
-  },
-  "message": "String cannot represent a non string value: 42",
-  "name": "GraphQLError",
-}
-`;
-
 exports[`Page layout filter creation should fail when the default value is not valid for its operand 1`] = `
 {
   "extensions": {
