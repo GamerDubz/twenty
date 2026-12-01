@@ -65,6 +65,23 @@ const SUCCESSFUL_TEST_CASES: EachTestingContext<TestContext>[] = [
     },
   },
   {
+    title: 'keep the page layout filter default value text as sent',
+    context: {
+      input: {
+        defaultValue: {
+          operand: ViewFilterOperand.IS,
+          value: ' Acme  Corp ',
+        },
+      },
+      expected: {
+        defaultValue: {
+          operand: ViewFilterOperand.IS,
+          value: ' Acme  Corp ',
+        },
+      },
+    },
+  },
+  {
     title: 'clear page layout filter default value',
     context: {
       input: { defaultValue: null },

@@ -52,10 +52,15 @@ export const fromUpdatePageLayoutFilterInputToFlatPageLayoutFilterToUpdateOrThro
       );
     }
 
-    const editableProperties = extractAndSanitizeObjectStringFields(
-      rawUpdatePageLayoutFilterInput.update,
-      FLAT_PAGE_LAYOUT_FILTER_EDITABLE_PROPERTIES,
-    );
+    const { defaultValue } = rawUpdatePageLayoutFilterInput.update;
+
+    const editableProperties = {
+      ...extractAndSanitizeObjectStringFields(
+        rawUpdatePageLayoutFilterInput.update,
+        FLAT_PAGE_LAYOUT_FILTER_EDITABLE_PROPERTIES,
+      ),
+      ...(defaultValue === undefined ? {} : { defaultValue }),
+    };
 
     const shouldOverride = isCallerOverridingEntity({
       callerApplicationUniversalIdentifier,
