@@ -368,7 +368,7 @@ const meta = {
           }),
         ),
         graphql.query<
-          { agentChatThreads: RecordGqlConnection },
+          { inboxThreads: RecordGqlConnection },
           { orderBy?: RecordGqlOperationOrderBy }
         >('FindManyInboxThreads', ({ variables }) => {
           const objectMetadataItems = jotaiStore.get(
