@@ -66,35 +66,22 @@ exports[`Page layout filter update should fail when the default value operand is
 exports[`Page layout filter update should fail when the label is empty 1`] = `
 {
   "extensions": {
-    "code": "METADATA_VALIDATION_FAILED",
-    "errors": {
-      "pageLayoutFilter": [
-        {
-          "errors": [
-            {
-              "code": "INVALID_PAGE_LAYOUT_FILTER_DATA",
-              "message": "Page layout filter label is required",
-              "userFriendlyMessage": "Filter label is required",
-            },
-          ],
-          "flatEntityMinimalInformation": {
-            "universalIdentifier": Any<String>,
-          },
-          "metadataName": "pageLayoutFilter",
-          "status": "fail",
-          "type": "update",
-        },
-      ],
-    },
-    "message": "Validation failed for 1 pageLayoutFilter",
-    "summary": {
-      "pageLayoutFilter": 1,
-      "totalErrors": 1,
-    },
-    "userFriendlyMessage": "Filter label is required",
+    "code": "BAD_USER_INPUT",
+    "userFriendlyMessage": "Invalid page layout filter data.",
   },
-  "message": "Multiple validation errors occurred while updating page layout filter",
-  "name": "GraphQLError",
+  "message": "Page layout filter label is required",
+  "name": "UserInputError",
+}
+`;
+
+exports[`Page layout filter update should fail when the label is null 1`] = `
+{
+  "extensions": {
+    "code": "BAD_USER_INPUT",
+    "userFriendlyMessage": "Invalid page layout filter data.",
+  },
+  "message": "Page layout filter label is required",
+  "name": "UserInputError",
 }
 `;
 

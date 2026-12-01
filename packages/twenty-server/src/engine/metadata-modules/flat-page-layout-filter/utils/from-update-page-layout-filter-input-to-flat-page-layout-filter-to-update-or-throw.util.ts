@@ -1,4 +1,5 @@
 import { t } from '@lingui/core/macro';
+import { isNonEmptyString } from '@sniptt/guards';
 import {
   extractAndSanitizeObjectStringFields,
   isDefined,
@@ -10,8 +11,10 @@ import { type FlatPageLayoutFilterMaps } from 'src/engine/metadata-modules/flat-
 import { type FlatPageLayoutFilter } from 'src/engine/metadata-modules/flat-page-layout-filter/types/flat-page-layout-filter.type';
 import { type UpdatePageLayoutFilterInput } from 'src/engine/metadata-modules/page-layout-filter/dtos/inputs/update-page-layout-filter.input';
 import {
+  generatePageLayoutFilterExceptionMessage,
   PageLayoutFilterException,
   PageLayoutFilterExceptionCode,
+  PageLayoutFilterExceptionMessageKey,
 } from 'src/engine/metadata-modules/page-layout-filter/exceptions/page-layout-filter.exception';
 import { isCallerOverridingEntity } from 'src/engine/metadata-modules/overrides/utils/is-caller-overriding-entity.util';
 import { sanitizeOverridableEntityInput } from 'src/engine/metadata-modules/overrides/utils/sanitize-overridable-entity-input.util';
@@ -61,6 +64,18 @@ export const fromUpdatePageLayoutFilterInputToFlatPageLayoutFilterToUpdateOrThro
       ),
       ...(defaultValue === undefined ? {} : { defaultValue }),
     };
+
+    if (
+      editableProperties.label !== undefined &&
+      !isNonEmptyString(editableProperties.label)
+    ) {
+      throw new PageLayoutFilterException(
+        generatePageLayoutFilterExceptionMessage(
+          PageLayoutFilterExceptionMessageKey.LABEL_REQUIRED,
+        ),
+        PageLayoutFilterExceptionCode.INVALID_PAGE_LAYOUT_FILTER_DATA,
+      );
+    }
 
     const shouldOverride = isCallerOverridingEntity({
       callerApplicationUniversalIdentifier,

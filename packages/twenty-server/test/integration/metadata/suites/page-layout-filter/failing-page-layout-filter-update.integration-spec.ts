@@ -121,6 +121,18 @@ describe('Page layout filter update should fail', () => {
     expectOneNotInternalServerErrorSnapshot({ errors });
   });
 
+  it('when the label is null', async () => {
+    const { errors } = await updateOnePageLayoutFilter({
+      expectToFail: true,
+      input: {
+        id: testEntityIds.pageLayoutFilterId,
+        label: null,
+      } as unknown as UpdatePageLayoutFilterInput & { id: string },
+    });
+
+    expectOneNotInternalServerErrorSnapshot({ errors });
+  });
+
   it('when the default value operand is not supported by the source field', async () => {
     const { errors } = await updateOnePageLayoutFilter({
       expectToFail: true,
