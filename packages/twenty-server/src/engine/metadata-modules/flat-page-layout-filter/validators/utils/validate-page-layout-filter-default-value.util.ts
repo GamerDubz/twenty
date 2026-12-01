@@ -1,20 +1,23 @@
 import { msg, t } from '@lingui/core/macro';
 import { isString } from '@sniptt/guards';
-import { type FieldMetadataType } from 'twenty-shared/types';
 import { isDefined } from 'twenty-shared/utils';
 
+import { type FlatFieldMetadataOptionMapsForOptions } from 'src/engine/metadata-modules/flat-field-metadata-option/utils/resolve-flat-field-metadata-options.util';
 import { PageLayoutFilterExceptionCode } from 'src/engine/metadata-modules/page-layout-filter/exceptions/page-layout-filter.exception';
 import { type PageLayoutFilterDefaultValue } from 'src/engine/metadata-modules/page-layout-filter/types/page-layout-filter-default-value.type';
+import { type UniversalFlatFieldMetadata } from 'src/engine/workspace-manager/workspace-migration/universal-flat-entity/types/universal-flat-field-metadata.type';
 import { type FlatEntityValidationError } from 'src/engine/workspace-manager/workspace-migration/workspace-migration-builder/builders/types/failed-flat-entity-validation.type';
 import { getIncompatibleViewFilterOperandError } from 'src/engine/workspace-manager/workspace-migration/workspace-migration-builder/validators/utils/get-incompatible-view-filter-operand-error.util';
-import { getInvalidViewFilterValueError } from 'src/engine/workspace-manager/workspace-migration/workspace-migration-builder/validators/utils/get-invalid-view-filter-value-error.util';
+import { getInvalidViewFilterValueAndSelectOptionErrors } from 'src/engine/workspace-manager/workspace-migration/workspace-migration-builder/validators/utils/get-invalid-view-filter-value-and-select-option-errors.util';
 
 export const validatePageLayoutFilterDefaultValue = ({
   defaultValue,
-  fieldMetadataType,
+  flatFieldMetadata,
+  flatFieldMetadataOptionMaps,
 }: {
   defaultValue: PageLayoutFilterDefaultValue | null;
-  fieldMetadataType: FieldMetadataType;
+  flatFieldMetadata: UniversalFlatFieldMetadata;
+  flatFieldMetadataOptionMaps: FlatFieldMetadataOptionMapsForOptions;
 }): FlatEntityValidationError[] => {
   if (!isDefined(defaultValue)) {
     return [];
@@ -33,7 +36,7 @@ export const validatePageLayoutFilterDefaultValue = ({
 
   const incompatibleOperandError = getIncompatibleViewFilterOperandError({
     operand: defaultValue.operand,
-    fieldType: fieldMetadataType,
+    fieldType: flatFieldMetadata.type,
     subFieldName: undefined,
     relationTargetFieldType: undefined,
   });
@@ -42,13 +45,13 @@ export const validatePageLayoutFilterDefaultValue = ({
     return [incompatibleOperandError];
   }
 
-  const invalidValueError = getInvalidViewFilterValueError({
+  return getInvalidViewFilterValueAndSelectOptionErrors({
     operand: defaultValue.operand,
-    fieldType: fieldMetadataType,
+    value: defaultValue.value,
+    fieldType: flatFieldMetadata.type,
     subFieldName: undefined,
     relationTargetFieldType: undefined,
-    value: defaultValue.value,
+    selectOptionFlatFieldMetadata: flatFieldMetadata,
+    flatFieldMetadataOptionMaps,
   });
-
-  return [invalidValueError].filter(isDefined);
 };
