@@ -57,18 +57,13 @@ export const fromUpdatePageLayoutFilterInputToFlatPageLayoutFilterToUpdateOrThro
 
     const { defaultValue } = rawUpdatePageLayoutFilterInput.update;
 
-    const editableProperties = {
-      ...extractAndSanitizeObjectStringFields(
+    const { label, ...sanitizedEditableProperties } =
+      extractAndSanitizeObjectStringFields(
         rawUpdatePageLayoutFilterInput.update,
         FLAT_PAGE_LAYOUT_FILTER_EDITABLE_PROPERTIES,
-      ),
-      ...(defaultValue === undefined ? {} : { defaultValue }),
-    };
+      );
 
-    if (
-      editableProperties.label !== undefined &&
-      !isNonEmptyString(editableProperties.label)
-    ) {
+    if (label !== undefined && !isNonEmptyString(label)) {
       throw new PageLayoutFilterException(
         generatePageLayoutFilterExceptionMessage(
           PageLayoutFilterExceptionMessageKey.LABEL_REQUIRED,
@@ -76,6 +71,12 @@ export const fromUpdatePageLayoutFilterInputToFlatPageLayoutFilterToUpdateOrThro
         PageLayoutFilterExceptionCode.INVALID_PAGE_LAYOUT_FILTER_DATA,
       );
     }
+
+    const editableProperties = {
+      ...sanitizedEditableProperties,
+      ...(label === undefined ? {} : { label }),
+      ...(defaultValue === undefined ? {} : { defaultValue }),
+    };
 
     const shouldOverride = isCallerOverridingEntity({
       callerApplicationUniversalIdentifier,
@@ -102,5 +103,5 @@ export const fromUpdatePageLayoutFilterInputToFlatPageLayoutFilterToUpdateOrThro
         update: updatedEditableProperties,
       }),
       overrides,
-    } as FlatPageLayoutFilter;
+    };
   };

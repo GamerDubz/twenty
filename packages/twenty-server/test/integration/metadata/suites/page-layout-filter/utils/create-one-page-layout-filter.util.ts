@@ -25,15 +25,13 @@ export const createOnePageLayoutFilter = async ({
 
   const response = await makeMetadataApiRequest(graphqlOperation, token);
 
-  if (expectToFail === true) {
+  if (expectToFail) {
     warnIfNoErrorButExpectedToFail({
       response,
       errorMessage:
         'Page layout filter creation should have failed but did not',
     });
-  }
-
-  if (expectToFail === false) {
+  } else {
     warnIfErrorButNotExpectedToFail({
       response,
       errorMessage: 'Page layout filter creation has failed but should not',

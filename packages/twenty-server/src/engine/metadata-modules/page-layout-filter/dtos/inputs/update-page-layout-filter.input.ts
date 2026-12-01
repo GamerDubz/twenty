@@ -12,10 +12,10 @@ import { PageLayoutFilterDefaultValueInput } from 'src/engine/metadata-modules/p
 
 @InputType()
 export class UpdatePageLayoutFilterInput {
-  @Field({ nullable: true })
+  @Field(() => String, { nullable: true })
   @IsString()
   @IsOptional()
-  label?: string;
+  label?: string | null;
 
   @Field(() => String, { nullable: true })
   @IsString()

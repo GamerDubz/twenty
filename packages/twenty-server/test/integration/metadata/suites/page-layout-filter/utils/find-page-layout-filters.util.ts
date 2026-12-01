@@ -25,14 +25,12 @@ export const findPageLayoutFilters = async ({
 
   const response = await makeMetadataApiRequest(graphqlOperation, token);
 
-  if (expectToFail === true) {
+  if (expectToFail) {
     warnIfNoErrorButExpectedToFail({
       response,
       errorMessage: 'Find page layout filters should have failed but did not',
     });
-  }
-
-  if (expectToFail === false) {
+  } else {
     warnIfErrorButNotExpectedToFail({
       response,
       errorMessage: 'Find page layout filters has failed but should not',

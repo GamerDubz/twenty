@@ -21,14 +21,12 @@ export const destroyOnePageLayoutFilter = async ({
 
   const response = await makeMetadataApiRequest(graphqlOperation, token);
 
-  if (expectToFail === true) {
+  if (expectToFail) {
     warnIfNoErrorButExpectedToFail({
       response,
       errorMessage: 'Page layout filter destroy should have failed but did not',
     });
-  }
-
-  if (expectToFail === false) {
+  } else {
     warnIfErrorButNotExpectedToFail({
       response,
       errorMessage: 'Page layout filter destroy has failed but should not',

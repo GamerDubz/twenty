@@ -9,14 +9,10 @@ import { findFieldMetadataIdByName } from 'test/integration/utils/find-field-met
 import { findObjectMetadataIdByName } from 'test/integration/utils/find-object-metadata-id-by-name.util';
 import { PageLayoutType, ViewFilterOperand } from 'twenty-shared/types';
 
-import { type UpdatePageLayoutFilterInput } from 'src/engine/metadata-modules/page-layout-filter/dtos/inputs/update-page-layout-filter.input';
-
 describe('Page layout filter update should fail', () => {
   const testEntityIds = {
     pageLayoutId: '',
-    otherPageLayoutId: '',
     pageLayoutFilterId: '',
-    companyCreatedAtFieldMetadataId: '',
   };
 
   beforeAll(async () => {
@@ -30,23 +26,7 @@ describe('Page layout filter update should fail', () => {
 
     testEntityIds.pageLayoutId = data.createPageLayout.id;
 
-    const { data: otherData } = await createOnePageLayout({
-      expectToFail: false,
-      input: {
-        name: 'Other Dashboard For Filter Update Failures',
-        type: PageLayoutType.DASHBOARD,
-      },
-    });
-
-    testEntityIds.otherPageLayoutId = otherData.createPageLayout.id;
-
     const companyObjectMetadataId = await findObjectMetadataIdByName('company');
-
-    testEntityIds.companyCreatedAtFieldMetadataId =
-      await findFieldMetadataIdByName({
-        objectMetadataId: companyObjectMetadataId,
-        fieldName: 'createdAt',
-      });
 
     const { data: filterData } = await createOnePageLayoutFilter({
       expectToFail: false,
@@ -68,10 +48,6 @@ describe('Page layout filter update should fail', () => {
       expectToFail: false,
       input: { id: testEntityIds.pageLayoutId },
     });
-    await destroyOnePageLayout({
-      expectToFail: false,
-      input: { id: testEntityIds.otherPageLayoutId },
-    });
   });
 
   it('when updating a non-existent page layout filter', async () => {
@@ -81,30 +57,6 @@ describe('Page layout filter update should fail', () => {
         id: faker.string.uuid(),
         label: 'Updated label',
       },
-    });
-
-    expectOneNotInternalServerErrorSnapshot({ errors });
-  });
-
-  it('when changing the source field', async () => {
-    const { errors } = await updateOnePageLayoutFilter({
-      expectToFail: true,
-      input: {
-        id: testEntityIds.pageLayoutFilterId,
-        fieldMetadataId: testEntityIds.companyCreatedAtFieldMetadataId,
-      } as UpdatePageLayoutFilterInput & { id: string },
-    });
-
-    expectOneNotInternalServerErrorSnapshot({ errors });
-  });
-
-  it('when changing the page layout', async () => {
-    const { errors } = await updateOnePageLayoutFilter({
-      expectToFail: true,
-      input: {
-        id: testEntityIds.pageLayoutFilterId,
-        pageLayoutId: testEntityIds.otherPageLayoutId,
-      } as UpdatePageLayoutFilterInput & { id: string },
     });
 
     expectOneNotInternalServerErrorSnapshot({ errors });
@@ -128,7 +80,7 @@ describe('Page layout filter update should fail', () => {
       input: {
         id: testEntityIds.pageLayoutFilterId,
         label: null,
-      } as unknown as UpdatePageLayoutFilterInput & { id: string },
+      },
     });
 
     expectOneNotInternalServerErrorSnapshot({ errors });

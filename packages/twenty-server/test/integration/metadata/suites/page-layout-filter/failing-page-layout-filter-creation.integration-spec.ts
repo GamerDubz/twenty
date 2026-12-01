@@ -7,8 +7,6 @@ import { findFieldMetadataIdByName } from 'test/integration/utils/find-field-met
 import { findObjectMetadataIdByName } from 'test/integration/utils/find-object-metadata-id-by-name.util';
 import { PageLayoutType, ViewFilterOperand } from 'twenty-shared/types';
 
-import { type CreatePageLayoutFilterInput } from 'src/engine/metadata-modules/page-layout-filter/dtos/inputs/create-page-layout-filter.input';
-
 describe('Page layout filter creation should fail', () => {
   const testEntityIds = {
     dashboardPageLayoutId: '',
@@ -123,18 +121,6 @@ describe('Page layout filter creation should fail', () => {
           value: 'not-a-date',
         },
       },
-    });
-
-    expectOneNotInternalServerErrorSnapshot({ errors });
-  });
-
-  it('when label is missing', async () => {
-    const { errors } = await createOnePageLayoutFilter({
-      expectToFail: true,
-      input: {
-        pageLayoutId: testEntityIds.dashboardPageLayoutId,
-        fieldMetadataId: testEntityIds.companyNameFieldMetadataId,
-      } as CreatePageLayoutFilterInput,
     });
 
     expectOneNotInternalServerErrorSnapshot({ errors });

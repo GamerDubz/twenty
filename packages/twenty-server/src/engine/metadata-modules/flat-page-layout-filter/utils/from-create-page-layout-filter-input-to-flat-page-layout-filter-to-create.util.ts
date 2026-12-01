@@ -11,7 +11,7 @@ export type FromCreatePageLayoutFilterInputToFlatPageLayoutFilterToCreateArgs =
   {
     createPageLayoutFilterInput: CreatePageLayoutFilterInput;
     workspaceId: string;
-    flatApplication: FlatApplication;
+    flatApplication: Pick<FlatApplication, 'id' | 'universalIdentifier'>;
   } & Pick<AllFlatEntityMaps, 'flatPageLayoutMaps' | 'flatFieldMetadataMaps'>;
 
 export const fromCreatePageLayoutFilterInputToFlatPageLayoutFilterToCreate = ({

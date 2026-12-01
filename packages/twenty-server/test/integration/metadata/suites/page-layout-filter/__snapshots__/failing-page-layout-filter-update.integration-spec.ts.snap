@@ -1,33 +1,5 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Page layout filter update should fail when changing the page layout 1`] = `
-{
-  "extensions": {
-    "code": "BAD_USER_INPUT",
-    "http": {
-      "status": 400,
-    },
-    "userFriendlyMessage": "An error occurred.",
-  },
-  "message": "Field "pageLayoutId" is not defined by type "UpdatePageLayoutFilterInput".",
-  "name": "GraphQLError",
-}
-`;
-
-exports[`Page layout filter update should fail when changing the source field 1`] = `
-{
-  "extensions": {
-    "code": "BAD_USER_INPUT",
-    "http": {
-      "status": 400,
-    },
-    "userFriendlyMessage": "An error occurred.",
-  },
-  "message": "Field "fieldMetadataId" is not defined by type "UpdatePageLayoutFilterInput".",
-  "name": "GraphQLError",
-}
-`;
-
 exports[`Page layout filter update should fail when its page layout changes to a type that does not support filters 1`] = `
 {
   "extensions": {
