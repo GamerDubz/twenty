@@ -219,10 +219,10 @@ export class LocalDriver implements LogicFunctionDriver {
     await this.prebuiltBundle.installPrebuiltBundle(params);
   }
 
-  async getInstalledBundleChecksum(
+  async isPrebuiltBundleInstalled(
     flatLogicFunction: FlatLogicFunction,
-  ): Promise<string | null> {
-    return this.prebuiltBundle.getInstalledBundleChecksum(flatLogicFunction);
+  ): Promise<boolean> {
+    return this.prebuiltBundle.isPrebuiltBundleInstalled(flatLogicFunction);
   }
 
   async warmUp(): Promise<void> {}

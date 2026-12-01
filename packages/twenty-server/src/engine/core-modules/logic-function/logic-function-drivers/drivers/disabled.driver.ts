@@ -52,8 +52,8 @@ export class DisabledDriver implements LogicFunctionDriver {
     );
   }
 
-  async getInstalledBundleChecksum(): Promise<string | null> {
-    return null;
+  async isPrebuiltBundleInstalled(): Promise<boolean> {
+    return false;
   }
 
   async warmUp(): Promise<void> {}

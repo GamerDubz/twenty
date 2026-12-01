@@ -209,10 +209,7 @@ export class LambdaExecutorManagerService {
 
     await this.cacheLockService.withLock(
       async () => {
-        if (
-          (await this.getInstalledBundleChecksum(flatLogicFunction)) ===
-          checksum
-        ) {
+        if (await this.isPrebuiltBundleInstalled(flatLogicFunction)) {
           return;
         }
 
@@ -286,16 +283,18 @@ export class LambdaExecutorManagerService {
     );
   }
 
-  async getInstalledBundleChecksum(
+  // A bundle installed with an older executor counts as missing, so its reinstall brings the current one.
+  async isPrebuiltBundleInstalled(
     flatLogicFunction: ExecutableFlatLogicFunction,
-  ): Promise<string | null> {
+  ): Promise<boolean> {
     const lambdaExecutor = await this.getLambdaExecutor(flatLogicFunction);
 
-    if (!isDefined(lambdaExecutor) || this.isExecutorOutdated(lambdaExecutor)) {
-      return null;
-    }
-
-    return lambdaExecutor.Tags?.[LAMBDA_PREBUILT_BUNDLE_CHECKSUM_TAG] ?? null;
+    return (
+      isDefined(lambdaExecutor) &&
+      !this.isExecutorOutdated(lambdaExecutor) &&
+      (lambdaExecutor.Tags?.[LAMBDA_PREBUILT_BUNDLE_CHECKSUM_TAG] ?? null) ===
+        flatLogicFunction.checksum
+    );
   }
 
   // A Lambda on a newer executor, left by a newer pod during a rollout, is used as is.

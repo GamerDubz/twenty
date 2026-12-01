@@ -44,10 +44,7 @@ export class LocalPrebuiltBundleService {
 
     await this.cacheLockService.withLock(
       async () => {
-        if (
-          (await this.getInstalledBundleChecksum(flatLogicFunction)) ===
-          checksum
-        ) {
+        if (await this.isPrebuiltBundleInstalled(flatLogicFunction)) {
           return;
         }
 
@@ -88,7 +85,16 @@ export class LocalPrebuiltBundleService {
     );
   }
 
-  async getInstalledBundleChecksum(
+  async isPrebuiltBundleInstalled(
+    flatLogicFunction: FlatLogicFunction,
+  ): Promise<boolean> {
+    return (
+      (await this.getInstalledBundleChecksum(flatLogicFunction)) ===
+      flatLogicFunction.checksum
+    );
+  }
+
+  private async getInstalledBundleChecksum(
     flatLogicFunction: FlatLogicFunction,
   ): Promise<string | null> {
     try {

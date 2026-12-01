@@ -33,13 +33,9 @@ export class LogicFunctionPrebuiltInstallService {
     flatApplication: FlatApplication;
   }): Promise<void> {
     const driver = this.logicFunctionDriverFactory.getCurrentDriver();
-    let installedChecksum: string | null = null;
 
     try {
-      installedChecksum =
-        await driver.getInstalledBundleChecksum(flatLogicFunction);
-
-      if (installedChecksum === flatLogicFunction.checksum) {
+      if (await driver.isPrebuiltBundleInstalled(flatLogicFunction)) {
         return;
       }
 
@@ -59,13 +55,13 @@ export class LogicFunctionPrebuiltInstallService {
 
       this.logger.error(
         `Failed to install prebuilt bundle on-demand for function '${flatLogicFunction.id}' ` +
-          `(installed=${installedChecksum ?? 'none'}, expected=${flatLogicFunction.checksum ?? 'none'}): ` +
+          `(expected=${flatLogicFunction.checksum ?? 'none'}): ` +
           `${cause}`,
         error instanceof Error ? error.stack : undefined,
       );
       throw new LogicFunctionException(
         `Failed to install the prebuilt bundle for function '${flatLogicFunction.id}' ` +
-          `(installed=${installedChecksum ?? 'none'}, expected=${flatLogicFunction.checksum ?? 'none'})`,
+          `(expected=${flatLogicFunction.checksum ?? 'none'})`,
         LogicFunctionExceptionCode.LOGIC_FUNCTION_PREBUILT_BUNDLE_NOT_INSTALLED,
       );
     }

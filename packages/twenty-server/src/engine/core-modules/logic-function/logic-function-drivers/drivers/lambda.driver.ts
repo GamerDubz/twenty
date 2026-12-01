@@ -146,10 +146,10 @@ export class LambdaDriver implements LogicFunctionDriver {
     await this.executorManager.installPrebuiltBundle(params);
   }
 
-  async getInstalledBundleChecksum(
+  async isPrebuiltBundleInstalled(
     flatLogicFunction: ExecutableFlatLogicFunction,
-  ): Promise<string | null> {
-    return this.executorManager.getInstalledBundleChecksum(flatLogicFunction);
+  ): Promise<boolean> {
+    return this.executorManager.isPrebuiltBundleInstalled(flatLogicFunction);
   }
 
   async warmUp({
