@@ -18,17 +18,18 @@ export const useIsRecordOpenedInSplitView = (
     inboxRecordRouteObjectNamesSelector,
   );
 
+  const hasCoreObjectShowPage = isDefined(
+    findCoreObjectShowPage(objectMetadataItem.nameSingular),
+  );
+
   // TODO(@bosiraphael): remove with IS_INBOX_VIEWS_ENABLED, the inbox thread page then always opens in split view
   const isInboxThreadRoute =
     objectMetadataItem.nameSingular ===
     inboxRecordRouteObjectNames?.nameSingular;
-  const isCoreObjectRoute =
-    isDefined(findCoreObjectShowPage(objectMetadataItem.nameSingular)) &&
-    !isInboxThreadRoute;
 
   return (
     !isInSidePanel &&
-    !isCoreObjectRoute &&
+    (!hasCoreObjectShowPage || isInboxThreadRoute) &&
     openRecordIn === OpenRecordIn.SPLIT_VIEW
   );
 };
