@@ -28,6 +28,7 @@ export class FlatPageLayoutFilterValidatorService {
     optimisticFlatEntityMapsAndRelatedFlatEntityMaps: {
       flatPageLayoutMaps,
       flatFieldMetadataMaps,
+      flatFieldMetadataOptionMaps,
     },
   }: UniversalFlatEntityValidationArgs<
     typeof ALL_METADATA_NAME.pageLayoutFilter
@@ -107,7 +108,8 @@ export class FlatPageLayoutFilterValidatorService {
     validationResult.errors.push(
       ...validatePageLayoutFilterDefaultValue({
         defaultValue: flatPageLayoutFilter.defaultValue,
-        fieldMetadataType: referencedFieldMetadata.type,
+        flatFieldMetadata: referencedFieldMetadata,
+        flatFieldMetadataOptionMaps,
       }),
     );
 
@@ -153,6 +155,7 @@ export class FlatPageLayoutFilterValidatorService {
     optimisticFlatEntityMapsAndRelatedFlatEntityMaps: {
       flatPageLayoutFilterMaps: optimisticFlatPageLayoutFilterMaps,
       flatFieldMetadataMaps,
+      flatFieldMetadataOptionMaps,
     },
   }: FlatEntityUpdateValidationArgs<
     typeof ALL_METADATA_NAME.pageLayoutFilter
@@ -238,7 +241,8 @@ export class FlatPageLayoutFilterValidatorService {
     validationResult.errors.push(
       ...validatePageLayoutFilterDefaultValue({
         defaultValue: flatEntityUpdate.defaultValue,
-        fieldMetadataType: referencedFieldMetadata.type,
+        flatFieldMetadata: referencedFieldMetadata,
+        flatFieldMetadataOptionMaps,
       }),
     );
 
