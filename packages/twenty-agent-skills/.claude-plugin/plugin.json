@@ -1,0 +1,24 @@
+{
+  "name": "twenty",
+  "version": "0.1.0",
+  "description": "Create, operate, develop, publish, and query Twenty apps through Claude Code.",
+  "author": {
+    "name": "Twenty PBC",
+    "url": "https://twenty.com/"
+  },
+  "homepage": "https://docs.twenty.com/",
+  "repository": "https://github.com/twentyhq/twenty",
+  "license": "AGPL-3.0",
+  "keywords": [
+    "twenty",
+    "mcp",
+    "oauth",
+    "crm",
+    "apps",
+    "scaffolding",
+    "cli",
+    "twenty-sdk",
+    "publishing"
+  ],
+  "skills": "./skills/"
+}

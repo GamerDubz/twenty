@@ -4,7 +4,7 @@ This package is the canonical source for Twenty app skills and the Codex plugin.
 
 ## Source and Distribution
 
-Edit `skills/<name>/SKILL.md` and shared `references/` directly. Keep this content harness-neutral. Codex-specific behavior belongs in `.codex-plugin/`, `.mcp.json`, `agents/openai.yaml`, and `scripts/setup-mcp.sh`.
+Edit `skills/<name>/SKILL.md` and shared `references/` directly. Keep this content harness-neutral. Codex-specific behavior belongs in `.codex-plugin/`; Claude Code metadata belongs in `.claude-plugin/`; shared MCP and agent YAML live in `.mcp.json`, `agents/openai.yaml`, and `scripts/setup-mcp.sh`. Keep the plugin `name` (`twenty`) identical across Codex, Claude, and `.agents/plugins/marketplace.json`.
 
 `build` creates ignored `dist/` with self-contained skill directories, the shared references needed by `AGENTS.md`, and Codex metadata. Both the `skills` CLI and Codex install that distribution. Never edit or commit generated files to `main`.
 

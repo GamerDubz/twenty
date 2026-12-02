@@ -32,7 +32,16 @@ Use the branch URL above to select the app-development collection. The bare `twe
 
 Search for “Twenty” in the Codex plugin directory and install. The plugin keeps its public identifier, `twenty`, and consumes the same built distribution as the `skills` CLI. It also includes the public Twenty documentation MCP server and a workspace MCP setup helper.
 
-For a checkout or an unpublished change, use the local marketplace instructions below.
+For a checkout or an unpublished change, build first, then enable `twenty` from the committed [`.agents/plugins/marketplace.json`](../../.agents/plugins/marketplace.json) (see local development below).
+
+### Claude Code Plugin
+
+```bash
+claude plugin marketplace add twentyhq/twenty
+claude plugin install twenty@twenty
+```
+
+The Claude marketplace is [`.claude-plugin/marketplace.json`](../../.claude-plugin/marketplace.json). The plugin manifest lives at [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json) and points at the same `skills/` tree as Codex.
 
 ## Skills
 
@@ -89,16 +98,9 @@ npx skills add ./packages/twenty-agent-skills/dist --skill create-app
 npx nx run twenty-agent-skills:test
 ```
 
-For local Codex plugin installation, build first, then copy the marketplace template (or merge its entry into an existing config):
+For local Codex plugin installation, build first, then enable the committed [`.agents/plugins/marketplace.json`](../../.agents/plugins/marketplace.json) through the Codex plugin manager. It points at `./packages/twenty-agent-skills/dist`. [`templates/marketplace.example.json`](./templates/marketplace.example.json) is the same shape if you need to merge the entry into a personal marketplace outside this checkout.
 
-```bash
-mkdir -p .agents/plugins
-cp packages/twenty-agent-skills/templates/marketplace.example.json .agents/plugins/marketplace.json
-```
-
-The template points at `./packages/twenty-agent-skills/dist`. Enable it through the Codex plugin manager. Adjust the path if the marketplace config is outside this checkout.
-
-Edit `skills/` and `references/` directly; they are the canonical source. Keep content harness-neutral and Codex-specific settings in `.codex-plugin/`, `.mcp.json`, `agents/openai.yaml`, and `scripts/setup-mcp.sh`. Rebuild after edits; do not commit `dist/`.
+Edit `skills/` and `references/` directly; they are the canonical source. Keep content harness-neutral. Put Codex settings in `.codex-plugin/`, Claude Code settings in `.claude-plugin/`, and shared MCP / agent YAML in `.mcp.json`, `agents/openai.yaml`, and `scripts/setup-mcp.sh`. Rebuild after edits; do not commit `dist/`.
 
 The publish workflow builds and validates `main`, then publishes `dist/` at the root of the `agent-skills` branch. Pull requests validate the distribution without publishing it. See [`CONTRIBUTING.md`](https://github.com/twentyhq/twenty/blob/main/packages/twenty-agent-skills/CONTRIBUTING.md) for the full checks and release process, [`CHECKLIST.md`](https://github.com/twentyhq/twenty/blob/main/packages/twenty-agent-skills/CHECKLIST.md) for Codex checks, and [`CHANGELOG.md`](https://github.com/twentyhq/twenty/blob/main/packages/twenty-agent-skills/CHANGELOG.md) for changes.
 

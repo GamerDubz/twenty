@@ -78,6 +78,8 @@ Building with a coding agent? Install the official [Twenty app skills](./package
 npx skills add https://github.com/twentyhq/twenty/tree/agent-skills --list
 ```
 
+This repo also ships an agent-skills plugin marketplace at [`.agents/plugins/marketplace.json`](./.agents/plugins/marketplace.json) (Codex) and [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json) (Claude Code). After building the package (`npx nx run twenty-agent-skills:build`), enable the `twenty` plugin in Codex, or run `claude plugin marketplace add twentyhq/twenty` then `claude plugin install twenty@twenty`.
+
 [`SKILLS.md`](./SKILLS.md) explains the other skill families in this repository and who they are for.
 
 ### <img src="./packages/twenty-website/public/images/readme/rocket-icon.svg" width="14" height="14"/> Self-hosting

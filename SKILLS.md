@@ -35,6 +35,10 @@ These are what a bare-repository listing (`npx skills add twentyhq/twenty --list
 
 `packages/twenty-apps/**/src/skills` holds skills that a specific Twenty app ships to its users. They are part of that app, not of this collection.
 
-## Codex plugin
+## Plugin marketplace
 
-[`packages/twenty-agent-skills`](./packages/twenty-agent-skills) owns both the canonical skills and the Codex metadata. Its build produces one distribution, published at the root of the `agent-skills` branch, for the `skills` CLI and the Codex plugin named `twenty`. Generated copies are not committed to `main`.
+[`.agents/plugins/marketplace.json`](./.agents/plugins/marketplace.json) lists the Codex plugin named `twenty` (source: built `packages/twenty-agent-skills/dist`). [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json) lists the same plugin for Claude Code.
+
+## Codex and Claude Code plugins
+
+[`packages/twenty-agent-skills`](./packages/twenty-agent-skills) owns the canonical skills plus Codex and Claude Code metadata. Its build produces one distribution, published at the root of the `agent-skills` branch, for the `skills` CLI and the Codex plugin named `twenty`. Generated copies are not committed to `main`.

@@ -82,7 +82,7 @@ A release is shippable when:
 | #   | Requirement                                                                                                                          | Source                    | Check                                   |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------- | --------------------------------------- |
 | D1  | `templates/marketplace.example.json` has marketplace identity, plugin name/category, a local distribution source, and valid policies | Codex marketplace schema  | [automated] `assertMarketplaceTemplate` |
-| D2  | Optional repo-level `.agents/plugins/marketplace.json` points at `./packages/twenty-agent-skills/dist`                               | Build guide §Distribution | [automated] `assertJsonMetadata`        |
+| D2  | Repo-level `.agents/plugins/marketplace.json` points at `./packages/twenty-agent-skills/dist`                                        | Build guide §Distribution | [automated] `assertJsonMetadata`        |
 | D3  | `CHANGELOG.md` updated for every version bump                                                                                        | Reference impl            | [manual] release reviewer sign-off      |
 
 ## Process

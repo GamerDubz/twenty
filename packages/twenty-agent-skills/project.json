@@ -12,6 +12,7 @@
         "command": "node ./scripts/build.js"
       },
       "inputs": [
+        "{projectRoot}/.claude-plugin/**/*",
         "{projectRoot}/.codex-plugin/**/*",
         "{projectRoot}/.mcp.json",
         "{projectRoot}/*.md",
@@ -32,6 +33,7 @@
         "command": "node ./scripts/validate-source.js && node ./scripts/build.js && node ./scripts/validate-distribution.js"
       },
       "inputs": [
+        "{projectRoot}/.claude-plugin/**/*",
         "{projectRoot}/.codex-plugin/**/*",
         "{projectRoot}/.mcp.json",
         "{projectRoot}/*.md",
@@ -42,7 +44,8 @@
         "{projectRoot}/skills/**/*",
         "{projectRoot}/templates/**/*",
         "{projectRoot}/.gitignore",
-        "{workspaceRoot}/.agents/plugins/marketplace.json"
+        "{workspaceRoot}/.agents/plugins/marketplace.json",
+        "{workspaceRoot}/.claude-plugin/marketplace.json"
       ],
       "outputs": ["{projectRoot}/dist"]
     },
@@ -54,6 +57,7 @@
         "command": "node --test ./scripts/__tests__/*.spec.js"
       },
       "inputs": [
+        "{projectRoot}/.claude-plugin/**/*",
         "{projectRoot}/.codex-plugin/**/*",
         "{projectRoot}/.mcp.json",
         "{projectRoot}/*.md",
@@ -64,7 +68,8 @@
         "{projectRoot}/skills/**/*",
         "{projectRoot}/templates/**/*",
         "{projectRoot}/.gitignore",
-        "{workspaceRoot}/.agents/plugins/marketplace.json"
+        "{workspaceRoot}/.agents/plugins/marketplace.json",
+        "{workspaceRoot}/.claude-plugin/marketplace.json"
       ]
     },
     "verify:install": {

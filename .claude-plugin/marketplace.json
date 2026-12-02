@@ -1,0 +1,18 @@
+{
+  "name": "twenty",
+  "description": "Twenty agent skills for creating, developing, operating, publishing, and querying Twenty apps",
+  "owner": {
+    "name": "Twenty PBC",
+    "url": "https://twenty.com/"
+  },
+  "plugins": [
+    {
+      "name": "twenty",
+      "displayName": "Twenty",
+      "source": "./packages/twenty-agent-skills",
+      "description": "Create, develop, publish, and query Twenty apps with the official CLI, SDK, and docs MCP server.",
+      "category": "development",
+      "keywords": ["twenty", "crm", "apps", "cli", "mcp", "twenty-sdk"]
+    }
+  ]
+}

@@ -8,6 +8,11 @@ Entries reference the canonical skills (`create-app`, `develop-app`, `manage-app
 
 ## [Unreleased]
 
+### Added
+
+- Committed repo-level `.agents/plugins/marketplace.json` for the Codex `twenty` plugin (points at the built `dist/`).
+- Claude Code plugin manifest at `.claude-plugin/plugin.json` and root `.claude-plugin/marketplace.json`.
+
 ### Changed
 
 - `develop-app`: noted that an OAuth provider's client secret no longer reaches logic functions.

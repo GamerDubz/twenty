@@ -13,6 +13,7 @@
     "setup:mcp": "bash ./scripts/setup-mcp.sh"
   },
   "files": [
+    ".claude-plugin",
     ".codex-plugin",
     ".mcp.json",
     "AGENTS.md",
